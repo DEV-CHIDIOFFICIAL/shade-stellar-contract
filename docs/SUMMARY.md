@@ -58,6 +58,7 @@
   - [Merchant Onboarding](guides/merchant-onboarding.md)
   - [Accepting Payments](guides/accepting-payments.md)
   - [Contract Bindings](guides/contract-bindings.md)
+  - [Reading State via Stellar RPC](guides/reading-state-via-rpc.md)
   - [Indexing Events](guides/indexing-events.md)
   - [Webhooks](guides/webhooks.md)
 - [Operations](operations/README.md)
