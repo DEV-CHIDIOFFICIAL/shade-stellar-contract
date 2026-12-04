@@ -61,6 +61,7 @@
   - [Indexing Events](guides/indexing-events.md)
   - [Webhooks](guides/webhooks.md)
 - [Operations](operations/README.md)
+  - [Mainnet Readiness Checklist](operations/mainnet-readiness.md)
   - [Deployment](operations/deployment.md)
   - [Admin Runbook](operations/admin-runbook.md)
   - [Upgrade Runbook](operations/upgrade-runbook.md)
