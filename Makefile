@@ -26,8 +26,8 @@ STELLAR_DIR = .stellar
 # Phony Targets
 # ============================================================================
 
-.PHONY: help build test optimize clean fmt lint fixtures \
-	deploy-shade deploy-account deploy-all \
+.PHONY: help build test coverage optimize clean fmt lint fixtures \
+	deploy deploy-dry-run deploy-shade deploy-account deploy-all \
 	init-shade \
 	pause-shade unpause-shade upgrade-shade \
 	check-admin check-network docs docs-serve docs-check
@@ -67,6 +67,12 @@ build: ## Build all contracts
 test: ## Run all tests
 	@echo "Running tests..."
 	@cargo test --workspace --all-features
+
+coverage: fixtures ## Generate workspace code coverage report (lcov)
+	@echo "Running code coverage..."
+	@cargo llvm-cov --workspace --all-features --lcov --output-path target/lcov.info
+	@cargo llvm-cov report --summary-only
+	@echo "LCOV report written to target/lcov.info"
 
 optimize: build ## Optimize WASM binaries
 	@echo "Optimizing contracts..."
@@ -109,6 +115,12 @@ check-admin:
 
 $(STELLAR_DIR):
 	@mkdir -p $(STELLAR_DIR)
+
+deploy: ## Build, deploy, and configure Shade from deploy/$(NETWORK).toml
+	@python3 scripts/deploy.py --network $(NETWORK)
+
+deploy-dry-run: ## Preview a complete deployment without sending transactions
+	@python3 scripts/deploy.py --network $(NETWORK) --dry-run
 
 deploy-shade: optimize check-network $(STELLAR_DIR) ## Deploy Shade contract
 	@echo "Deploying Shade contract to $(NETWORK)..."
@@ -250,7 +262,8 @@ docs-serve: ## Preview the docs site locally
 	@mdbook-mermaid install docs
 	@mdbook serve docs --open
 
-docs-check: ## Run docs link checks
+docs-check: ## Check reference coverage and docs links (Python 3 and lychee)
+	@python3 scripts/check_reference_docs.py
 	@lychee --config lychee.toml docs README.md CONTRIBUTING.md
 
 ci: lint test build ## CI pipeline (lint, test, build)

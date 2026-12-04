@@ -4,9 +4,7 @@ The `shade` contract (crate at [`contracts/shade/`](../../contracts/shade)) is S
 
 ## Contract interface
 
-The trait defining this contract's public interface is [`ShadeTrait`](../../contracts/shade/src/shade_interface.rs), implemented verbatim by `Shade` in [`contracts/shade/src/shade.rs`](../../contracts/shade/src/shade.rs). Per the doc comment at the top of `shade_interface.rs`, that trait — not `contracts/shade/src/interface.rs` — is the single source of truth for the contract's exported functions.
-
-> **Note:** `contracts/shade/src/interface.rs` also exists in the repository but is **not** referenced by [`contracts/shade/src/lib.rs`](../../contracts/shade/src/lib.rs) (`lib.rs` declares `pub mod shade_interface;` and does not declare an `interface` module at all). It is dead code as far as the compiled crate is concerned, and as checked out it contains malformed, duplicated `use` statements and a trait body that will not parse. Do not treat `interface.rs` as authoritative for anything; every function list on this page is drawn from `shade_interface.rs`.
+The trait defining this contract's public interface is [`ShadeTrait`](../../contracts/shade/src/shade_interface.rs), implemented verbatim by `Shade` in [`contracts/shade/src/shade.rs`](../../contracts/shade/src/shade.rs).
 
 `ShadeTrait` declares 86 functions, grouped below by domain: Admin & Config, Fees, Merchants, Merchant accounts, Invoices & Payments, Token Analytics, and Search.
 
@@ -84,7 +82,7 @@ Each function is listed exactly once. See [`shade_interface.rs`](../../contracts
 | `set_merchant_platform_fee` / `get_merchant_platform_fee` / `clear_merchant_platform_fee` | Per-merchant fee-bps override for a token. | Set/clear: `caller` with `Role::Admin` or `Role::Manager`. Get: none. |
 | `get_merchant_volume` / `get_merchant_analytics` / `get_merchant_analytics_summary` | Per-merchant payment analytics. | None. |
 | `get_token_analytics` / `get_token_volume` / `get_token_dominance_metrics` / `get_top_tokens_by_volume` / `get_token_market_share` | Global per-token analytics. | None. |
-| `get_user_transactions` | A customer's recorded transaction history. | None. |
+| `get_user_transactions_page` / `get_user_transaction_count` / `get_user_transactions` (deprecated) | A customer's recorded transaction history, read page by page. | None. |
 
 ### Merchants
 
